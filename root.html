@@ -1,1 +1,44 @@
-<html></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kraken System Monitor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>SYSTEM</h1>
+
+    <div class="grid">
+      <div class="card" id="cpu">
+        <span>CPU</span>
+        <strong id="cpuTemp">--°C</strong>
+        <small id="cpuUsage">--%</small>
+      </div>
+
+      <div class="card" id="gpu">
+        <span>GPU</span>
+        <strong id="gpuTemp">--°C</strong>
+        <small id="gpuUsage">--%</small>
+      </div>
+
+      <div class="card">
+        <span>RAM</span>
+        <strong id="ramUsage">--%</strong>
+      </div>
+
+      <div class="card">
+        <span>VRAM</span>
+        <strong id="vramUsage">--%</strong>
+      </div>
+
+      <div class="card wide">
+        <span>POWER</span>
+        <strong id="powerUsage">-- W</strong>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

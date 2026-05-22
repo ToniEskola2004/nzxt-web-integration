@@ -1,0 +1,69 @@
+* {
+  font-family: 'Segoe UI', sans-serif;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #1b0033, #05000a);
+  color: #e6dfff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  width: 90%;
+}
+
+h1 {
+  text-align: center;
+  letter-spacing: 6px;
+  margin-bottom: 20px;
+  color: #8fd3ff;
+  text-shadow: 0 0 10px #8fd3ff;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.card {
+  background: linear-gradient(145deg, #2a004d, #120020);
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+  box-shadow:
+    0 0 10px rgba(140, 100, 255, 0.6),
+    inset 0 0 10px rgba(120, 180, 255, 0.3);
+  animation: pulse 3s infinite ease-in-out;
+}
+
+.card.wide {
+  grid-column: span 2;
+}
+
+.card span {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.card strong {
+  display: block;
+  font-size: 28px;
+  margin-top: 4px;
+  color: #cfa9ff;
+}
+
+.card small {
+  font-size: 14px;
+  color: #8fd3ff;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(140,100,255,0.6); }
+  50% { box-shadow: 0 0 18px rgba(120,180,255,0.9); }
+}
