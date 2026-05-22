@@ -1,35 +1,29 @@
-const API = "http://localhost:3476/v2";
+window.nzxt = {
+  v1: {
+    onMonitoringDataUpdate: (data) => {
+      const { cpus, gpus, ram, kraken } = data;
+    }
+  }
+};
 
-async function fetchJSON(endpoint) {
-  const res = await fetch(`${API}${endpoint}`);
-  return res.json();
-}
-
-async function updateStats() {
+function updateStats(data) {
   try {
-    const cpu = await fetchJSON("/cpu");
-    const gpu = await fetchJSON("/gpu");
-    const ram = await fetchJSON("/ram");
-    const power = await fetchJSON("/power");
 
     document.getElementById("cpuTemp").textContent =
-      Math.round(cpu.temperature) + "°C";
+      Math.round(data.cpus.temperature) + "°C";
     document.getElementById("cpuUsage").textContent =
-      Math.round(cpu.usage) + "%";
+      Math.round(data.cpus.usedPercentage) + "%";
 
     document.getElementById("gpuTemp").textContent =
-      Math.round(gpu.temperature) + "°C";
+      Math.round(data.gpus.temperature) + "°C";
     document.getElementById("gpuUsage").textContent =
-      Math.round(gpu.usage) + "%";
+      Math.round(data.gpus.usedPercentage) + "%";
 
     document.getElementById("ramUsage").textContent =
-      Math.round(ram.usedPercentage) + "%";
+      Math.round(data.ram.usedPercentage) + "%";
 
     document.getElementById("vramUsage").textContent =
-      Math.round(gpu.memory.usedPercentage) + "%";
-
-    document.getElementById("powerUsage").textContent =
-      Math.round(power.total) + " W";
+      Math.round(data.gpus.ram) + "%";
 
   } catch (e) {
     console.error("NZXT CAM not running?", e);
